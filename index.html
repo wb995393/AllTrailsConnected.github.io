@@ -1,25 +1,443 @@
+
 <!DOCTYPE html>
 <html lang="en">
 <head>
-  <meta charset="UTF-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>My Leaflet Map</title>
-  <link rel="stylesheet" href="https://unpkg.com" />
-  <style>
-    body { margin: 0; padding: 0; }
-    #map { height: 100vh; width: 100%; }
-  </style>
-</head>
-<body>
-  <div id="map"></div>
-  <script src="https://unpkg.com"></script>
-  <script>
-    const map = L.map('map').setView([34.0522, -118.2437], 11);
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
 
-    L.tileLayer('https://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png', {
-      maxZoom: 19,
-      attribution: '&copy; OpenStreetMap contributors'
-    }).addTo(map);
-  </script>
+    <title>AllTrails Connected | Los Angeles River Pilot</title>
+
+    <!-- Leaflet -->
+    <link
+        rel="stylesheet"
+        href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css"
+    />
+
+    <style>
+        * {
+            box-sizing: border-box;
+        }
+
+        body {
+            margin: 0;
+            font-family: Arial, sans-serif;
+            background: #f5f5f5;
+        }
+
+        #header {
+            height: 65px;
+            padding: 12px 22px;
+            background: #263b35;
+            color: white;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+        }
+
+        #header h1 {
+            font-size: 21px;
+            margin: 0;
+        }
+
+        #header p {
+            font-size: 12px;
+            margin: 4px 0 0;
+            color: #d5e1da;
+        }
+
+        #map {
+            height: calc(100vh - 65px);
+            width: 100%;
+        }
+
+        .legend {
+            background: white;
+            padding: 12px 15px;
+            border-radius: 6px;
+            box-shadow: 0 1px 6px rgba(0,0,0,0.2);
+            line-height: 23px;
+            font-size: 12px;
+        }
+
+        .legend h3 {
+            margin: 0 0 7px;
+            font-size: 14px;
+        }
+
+        .legend-color {
+            display: inline-block;
+            width: 19px;
+            height: 4px;
+            margin-right: 8px;
+            vertical-align: middle;
+        }
+
+        #status {
+            position: absolute;
+            bottom: 25px;
+            left: 12px;
+            z-index: 1000;
+            background: white;
+            padding: 8px 12px;
+            border-radius: 5px;
+            font-size: 11px;
+            box-shadow: 0 1px 5px rgba(0,0,0,0.2);
+        }
+
+        .leaflet-popup-content {
+            font-size: 13px;
+        }
+    </style>
+</head>
+
+<body>
+
+    <div id="header">
+        <div>
+            <h1>AllTrails Connected</h1>
+            <p>Los Angeles River | Connectivity Pilot</p>
+        </div>
+    </div>
+
+    <div id="map"></div>
+
+    <div id="status">Loading spatial data...</div>
+
+    <!-- Leaflet -->
+    <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"></script>
+
+    <script>
+
+        // --------------------------------------------------
+        // 1. PROJECT CONFIGURATION
+        // --------------------------------------------------
+
+        const CONFIG = {
+
+            // Initial map location: Los Angeles River
+            center: [34.0522, -118.2437],
+            zoom: 12,
+
+            // GeoJSON files exported from la_river_osm.gpkg
+            dataDirectory: "./data/geojson/",
+
+            layers: {
+
+                trails: {
+                    file: "osm_paths.geojson",
+                    name: "Existing Trails / Paths",
+                    color: "#D97706",
+                    weight: 3
+                },
+
+                streets: {
+                    file: "osm_streets.geojson",
+                    name: "Street Network",
+                    color: "#64748B",
+                    weight: 1.5
+                },
+
+                parks: {
+                    file: "osm_parks.geojson",
+                    name: "Parks / Open Space",
+                    color: "#65A30D",
+                    fillColor: "#84CC16"
+                },
+
+                protected: {
+                    file: "osm_protected_areas.geojson",
+                    name: "Protected Areas",
+                    color: "#15803D",
+                    fillColor: "#86EFAC"
+                }
+
+            }
+        };
+
+
+        // --------------------------------------------------
+        // 2. INITIALIZE MAP
+        // --------------------------------------------------
+
+        const map = L.map("map").setView(
+            CONFIG.center,
+            CONFIG.zoom
+        );
+
+
+        // Basemap options
+
+        const osmBasemap = L.tileLayer(
+            "https://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png",
+            {
+                maxZoom: 19,
+                attribution: "&copy; OpenStreetMap contributors"
+            }
+        );
+
+        const lightBasemap = L.tileLayer(
+            "https://{s}.basemaps.cartocdn.com/light_all/{z}/{x}/{y}{r}.png",
+            {
+                maxZoom: 19,
+                attribution:
+                    "&copy; OpenStreetMap &copy; CARTO"
+            }
+        );
+
+        lightBasemap.addTo(map);
+
+
+        // --------------------------------------------------
+        // 3. CREATE FEATURE GROUPS
+        // --------------------------------------------------
+
+        const overlayLayers = {};
+
+        const loadedLayers = [];
+
+        const mapBounds = L.featureGroup();
+
+
+        // --------------------------------------------------
+        // 4. DEFINE FEATURE STYLES
+        // --------------------------------------------------
+
+        function getLayerStyle(layerKey) {
+
+            const layer = CONFIG.layers[layerKey];
+
+            if (layerKey === "parks") {
+                return {
+                    color: layer.color,
+                    fillColor: layer.fillColor,
+                    fillOpacity: 0.25,
+                    weight: 1.2
+                };
+            }
+
+            if (layerKey === "protected") {
+                return {
+                    color: layer.color,
+                    fillColor: layer.fillColor,
+                    fillOpacity: 0.15,
+                    weight: 1.5,
+                    dashArray: "5, 4"
+                };
+            }
+
+            return {
+                color: layer.color,
+                weight: layer.weight,
+                opacity: 0.85
+            };
+        }
+
+
+        // --------------------------------------------------
+        // 5. LOAD GEOJSON DATA
+        // --------------------------------------------------
+
+        async function loadGeoJSON(layerKey) {
+
+            const config = CONFIG.layers[layerKey];
+
+            const url = CONFIG.dataDirectory + config.file;
+
+            try {
+
+                const response = await fetch(url);
+
+                if (!response.ok) {
+                    throw new Error(
+                        `HTTP ${response.status}: ${config.file}`
+                    );
+                }
+
+                const geojson = await response.json();
+
+                const geojsonLayer = L.geoJSON(geojson, {
+
+                    style: function () {
+                        return getLayerStyle(layerKey);
+                    },
+
+                    onEachFeature: function (feature, layer) {
+
+                        const properties = feature.properties || {};
+
+                        const popupContent = Object.entries(properties)
+                            .slice(0, 12)
+                            .map(([key, value]) => {
+
+                                return `
+                                    <b>${key}</b>: 
+                                    ${String(value ?? "").replace(
+                                        /[&<>"']/g,
+                                        char => ({
+                                            "&": "&amp;",
+                                            "<": "&lt;",
+                                            ">": "&gt;",
+                                            '"': "&quot;",
+                                            "'": "&#39;"
+                                        })[char]
+                                    )}
+                                `;
+
+                            })
+                            .join("<br>");
+
+                        layer.bindPopup(
+                            `<strong>${config.name}</strong><br><br>
+                            ${popupContent || "No attributes available."}`
+                        );
+
+                    }
+
+                });
+
+                overlayLayers[config.name] = geojsonLayer;
+
+                loadedLayers.push({
+                    name: config.name,
+                    count: geojson.features.length
+                });
+
+                return geojsonLayer;
+
+            } catch (error) {
+
+                console.warn(
+                    `Unable to load ${config.name}:`,
+                    error.message
+                );
+
+                return null;
+
+            }
+        }
+
+
+        // --------------------------------------------------
+        // 6. LOAD ALL PROJECT LAYERS
+        // --------------------------------------------------
+
+        async function initializeLayers() {
+
+            const layerKeys = Object.keys(CONFIG.layers);
+
+            const results = await Promise.all(
+                layerKeys.map(key => loadGeoJSON(key))
+            );
+
+            let totalFeatures = 0;
+
+            results.forEach((layer, index) => {
+
+                if (!layer) return;
+
+                // Add successfully loaded layers to the map
+                layer.addTo(map);
+
+                // Collect features for calculating map extent
+                mapBounds.addLayer(layer);
+
+                totalFeatures += loadedLayers[index]?.count || 0;
+
+            });
+
+
+            // Zoom to available project data
+            if (mapBounds.getLayers().length > 0) {
+
+                map.fitBounds(
+                    mapBounds.getBounds(),
+                    { padding: [35, 35], maxZoom: 15 }
+                );
+
+            }
+
+
+            // Update loading status
+            document.getElementById("status").innerText =
+                `${totalFeatures.toLocaleString()} features loaded | ` +
+                `${loadedLayers.length} layers available`;
+
+        }
+
+
+        // --------------------------------------------------
+        // 7. MAP LAYER CONTROL
+        // --------------------------------------------------
+
+        const baseMaps = {
+
+            "Light Basemap": lightBasemap,
+
+            "OpenStreetMap": osmBasemap
+
+        };
+
+        // Initialize layers before building the overlay control
+        initializeLayers().then(() => {
+
+            L.control.layers(
+                baseMaps,
+                overlayLayers,
+                {
+                    collapsed: false
+                }
+            ).addTo(map);
+
+        });
+
+
+        // --------------------------------------------------
+        // 8. MAP LEGEND
+        // --------------------------------------------------
+
+        const legend = L.control({
+            position: "bottomright"
+        });
+
+        legend.onAdd = function () {
+
+            const div = L.DomUtil.create("div", "legend");
+
+            div.innerHTML = `
+                <h3>Map Layers</h3>
+
+                <div>
+                    <span class="legend-color"
+                        style="background:#D97706"></span>
+                    Existing Trails / Paths
+                </div>
+
+                <div>
+                    <span class="legend-color"
+                        style="background:#64748B"></span>
+                    Street Network
+                </div>
+
+                <div>
+                    <span class="legend-color"
+                        style="background:#65A30D"></span>
+                    Parks / Open Space
+                </div>
+
+                <div>
+                    <span class="legend-color"
+                        style="background:#15803D"></span>
+                    Protected Areas
+                </div>
+            `;
+
+            return div;
+
+        };
+
+        legend.addTo(map);
+
+    </script>
+
 </body>
 </html>
