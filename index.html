@@ -175,18 +175,6 @@
             }
         );
 
-        const lightBasemap = L.tileLayer(
-            "https://{s}.basemaps.cartocdn.com/light_all/{z}/{x}/{y}{r}.png",
-            {
-                maxZoom: 19,
-                attribution:
-                    "&copy; OpenStreetMap &copy; CARTO"
-            }
-        );
-
-        lightBasemap.addTo(map);
-
-
         // --------------------------------------------------
         // 3. CREATE FEATURE GROUPS
         // --------------------------------------------------
@@ -370,8 +358,6 @@
         // --------------------------------------------------
 
         const baseMaps = {
-
-            "Light Basemap": lightBasemap,
 
             "OpenStreetMap": osmBasemap
 
