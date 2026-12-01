@@ -1,0 +1,20 @@
+{
+  "openstreetmap": {
+    "description": "Community-maintained geographic data queried through OSMnx/Overpass",
+    "documentation": "https://osmnx.readthedocs.io/",
+    "attribution": "\u00a9 OpenStreetMap contributors",
+    "license": "Open Database License (ODbL); review obligations for derived databases and redistribution",
+    "use": "Initial street/path/park baseline; verify tags and access in subsequent stages"
+  },
+  "la_river_trail_service": {
+    "description": "Potential official LA River Trail GIS source; inspect service metadata and terms before ingestion",
+    "service_url": "https://services.arcgis.com/...",
+    "status": "PLACEHOLDER_DO_NOT_USE",
+    "note": "Replace with a verified current FeatureServer layer URL and document its attribution/terms."
+  },
+  "la_metro_gtfs": {
+    "description": "Transit feed for a later transit-accessibility phase",
+    "status": "DEFERRED",
+    "note": "Not needed for the trail-expansion MVP; add after baseline network analysis."
+  }
+}

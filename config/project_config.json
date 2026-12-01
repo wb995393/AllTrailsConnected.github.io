@@ -1,0 +1,20 @@
+{
+  "project_name": "AllTrails Connected",
+  "pilot_name": "Los Angeles River corridor",
+  "place_query": "Los Angeles River, Los Angeles County, California, USA",
+  "working_crs": "EPSG:26911",
+  "source_crs": "EPSG:4326",
+  "output_gpkg": "data/processed/la_river_osm.gpkg",
+  "manifest_path": "data/processed/acquisition_manifest.json",
+  "osm": {
+    "network_type": "all",
+    "timeout_seconds": 300,
+    "retain_all": true,
+    "simplify": false
+  },
+  "layers": {
+    "trails_and_paths": "osm_trails_paths",
+    "streets": "osm_streets",
+    "parks": "osm_parks"
+  }
+}

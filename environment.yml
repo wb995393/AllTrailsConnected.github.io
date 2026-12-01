@@ -1,0 +1,28 @@
+
+name: alltrails-connected
+channels:
+  - conda-forge
+dependencies:
+  - python=3.11
+  - pip
+  - jupyterlab
+  - notebook
+  - ipykernel
+  - pandas
+  - geopandas
+  - shapely
+  - pyogrio
+  - fiona
+  - pyproj
+  - osmnx
+  - networkx
+  - matplotlib
+  - requests
+  - pydantic
+  - sqlalchemy
+  - psycopg
+  - geoalchemy2
+  - python-dotenv
+  - pytest
+  - pip:
+      - -e .

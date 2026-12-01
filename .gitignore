@@ -1,0 +1,17 @@
+
+.env
+.venv/
+__pycache__/
+*.py[cod]
+.ipynb_checkpoints/
+.pytest_cache/
+.DS_Store
+data/raw/*
+data/staging/*
+data/processed/*
+!data/raw/.gitkeep
+!data/staging/.gitkeep
+!data/processed/.gitkeep
+# Large GeoJSON source files - not committed to regular Git
+/osm_paths.geojson
+/osm_streets.geojson
