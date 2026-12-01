@@ -15,3 +15,5 @@ data/processed/*
 # Large GeoJSON source files - not committed to regular Git
 /osm_paths.geojson
 /osm_streets.geojson
+frontend/public/data/geojson/osm_streets.geojson
+frontend/public/data/geojson/osm_paths.geojson
