@@ -241,20 +241,30 @@ def _safe_write_layer(
     return len(gdf)
 
 
+
 def _export_gpkg_layers_to_geojson(
     gpkg_path: Path,
     output_dir: Path,
-    layer_config: dict
+    layer_config: dict,
+    simplify_tolerance_m: float = 2.0,
+    working_crs: str = "EPSG:26911",
 ) -> dict:
-    """Export the configured GeoPackage layers as web-ready WGS84 GeoJSON.
+    """Export configured GeoPackage layers as optimized WGS84 GeoJSON.
 
-    Missing or empty GeoPackage layers are represented by valid empty
-    GeoJSON FeatureCollections. This keeps the frontend's expected file
-    names stable across acquisitions.
+    The source GeoPackage is never modified.
+
+    Web export optimizations:
+    - Simplifies geometries in a projected CRS.
+    - Omits null-valued attributes from individual GeoJSON features.
+    - Preserves all populated OSM attributes.
+    - Writes features incrementally to reduce memory overhead.
+    - Uses compact JSON serialization.
     """
+
     import fiona
 
     output_dir.mkdir(parents=True, exist_ok=True)
+
     available_layers = (
         set(fiona.listlayers(str(gpkg_path)))
         if gpkg_path.exists()
@@ -270,8 +280,11 @@ def _export_gpkg_layers_to_geojson(
     export_manifest = {}
 
     for filename, gpkg_layer in exports.items():
+
         output_path = output_dir / filename
-        temporary_path = output_path.with_suffix(output_path.suffix + ".tmp")
+        temporary_path = output_path.with_suffix(
+            output_path.suffix + ".tmp"
+        )
 
         LOG.info(
             "Exporting GeoPackage layer '%s' to '%s'...",
@@ -279,38 +292,82 @@ def _export_gpkg_layers_to_geojson(
             output_path,
         )
 
+        gdf = None
+        source_crs = None
+        feature_count = 0
+
         if gpkg_layer not in available_layers:
+
             LOG.warning(
-                "GeoPackage layer '%s' does not exist; exporting an empty "
-                "FeatureCollection to keep the frontend file available.",
+                "GeoPackage layer '%s' does not exist; "
+                "exporting an empty FeatureCollection.",
                 gpkg_layer,
             )
-            geojson_text = json.dumps({"type": "FeatureCollection", "features": []})
-            feature_count = 0
-            source_crs = None
+
         else:
-            gdf = gpd.read_file(gpkg_path, layer=gpkg_layer)
+
+            gdf = gpd.read_file(
+                gpkg_path,
+                layer=gpkg_layer,
+            )
 
             if gdf.crs is None:
                 raise ValueError(
-                    f"GeoPackage layer '{gpkg_layer}' has no defined CRS. "
-                    "Cannot safely export it for Leaflet."
+                    f"GeoPackage layer '{gpkg_layer}' has no "
+                    "defined CRS. Cannot safely export it."
                 )
 
             source_crs = str(gdf.crs)
-            gdf = gdf.to_crs("EPSG:4326")
             feature_count = len(gdf)
 
-            if gdf.empty:
-                geojson_text = json.dumps(
-                    {"type": "FeatureCollection", "features": []}
-                )
-            else:
-                geojson_text = gdf.to_json(drop_id=True, na="null")
+            if not gdf.empty and simplify_tolerance_m > 0:
 
-        # Write to a temporary file first so an interrupted write does not
-        # leave a partially written GeoJSON file in the published directory.
-        temporary_path.write_text(geojson_text, encoding="utf-8")
+                gdf = gdf.to_crs(working_crs)
+
+                gdf.geometry = gdf.geometry.simplify(
+                    tolerance=simplify_tolerance_m,
+                    preserve_topology=True,
+                )
+
+            # Leaflet requires WGS84 longitude/latitude coordinates.
+            gdf = gdf.to_crs("EPSG:4326")
+
+        # Write the FeatureCollection incrementally.
+        # na="drop" omits null properties but preserves populated OSM tags.
+        with temporary_path.open(
+            "w",
+            encoding="utf-8",
+            newline="\n",
+        ) as output_file:
+
+            output_file.write(
+                '{"type":"FeatureCollection","features":['
+            )
+
+            if gdf is not None and not gdf.empty:
+
+                first_feature = True
+
+                for feature in gdf.iterfeatures(
+                    na="drop",
+                    drop_id=True,
+                ):
+
+                    if not first_feature:
+                        output_file.write(",")
+
+                    json.dump(
+                        feature,
+                        output_file,
+                        ensure_ascii=False,
+                        separators=(",", ":"),
+                    )
+
+                    first_feature = False
+
+            output_file.write("]}")
+
+        # Replace the existing file only after a successful export.
         temporary_path.replace(output_path)
 
         export_manifest[filename] = {
@@ -319,12 +376,17 @@ def _export_gpkg_layers_to_geojson(
             "output_file": _manifest_path(output_path),
             "crs": "EPSG:4326",
             "source_crs": source_crs,
+            "simplify_tolerance_m": simplify_tolerance_m,
+            "null_attributes_omitted": True,
         }
 
+        size_mb = output_path.stat().st_size / (1024 * 1024)
+
         LOG.info(
-            "Exported %s features to %s",
+            "Exported %s features to %s (%.2f MB)",
             f"{feature_count:,}",
             output_path,
+            size_mb,
         )
 
     return export_manifest
@@ -355,13 +417,22 @@ def acquire_osm_pilot(
 
     out = PROJECT_ROOT / cfg["output_gpkg"]
 
-    # The config may override this path. The default matches a typical
-    # Vite/React GitHub Pages project, where public assets are copied into
-    # the production build unchanged.
+    # This project serves the root-level index.html directly from GitHub Pages,
+    # so its GeoJSON assets belong in the repository-root data/geojson folder.
     web_geojson_dir = PROJECT_ROOT / cfg.get(
         "web_geojson_dir",
-        "frontend/public/data/geojson",
+        "data/geojson",
     )
+
+    web_export_config = cfg.get("web_export", {})
+    simplify_tolerance_m = float(
+        web_export_config.get("simplify_tolerance_m", 2.0)
+    )
+    if not 0 <= simplify_tolerance_m < float("inf"):
+        raise ValueError(
+            "web_export.simplify_tolerance_m must be a finite, non-negative number."
+        )
+    web_export_working_crs = cfg.get("working_crs", "EPSG:26911")
 
     ox.settings.timeout = int(
         cfg["osm"].get("timeout_seconds", 300)
@@ -686,6 +757,10 @@ def acquire_osm_pilot(
         },
         "output_geopackage": _manifest_path(out),
         "web_geojson_directory": _manifest_path(web_geojson_dir),
+        "web_export": {
+            "simplify_tolerance_m": simplify_tolerance_m,
+            "working_crs": web_export_working_crs,
+        },
         "feature_counts": counts,
         "caveats": [
             "OSM feature coverage and tagging may be incomplete.",
@@ -743,6 +818,8 @@ def acquire_osm_pilot(
         gpkg_path=out,
         output_dir=web_geojson_dir,
         layer_config=cfg["layers"],
+        simplify_tolerance_m=simplify_tolerance_m,
+        working_crs=web_export_working_crs,
     )
 
     manifest["web_geojson_exports"] = geojson_exports

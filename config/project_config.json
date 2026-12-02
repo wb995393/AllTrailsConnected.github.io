@@ -6,6 +6,10 @@
   "source_crs": "EPSG:4326",
   "output_gpkg": "data/source/la_river_osm.gpkg",
   "manifest_path": "data/processed/acquisition_manifest.json",
+  "web_geojson_dir": "data/geojson",
+  "web_export": {
+    "simplify_tolerance_m": 2.0
+  },
   "osm": {
     "network_type": "all",
     "timeout_seconds": 300,

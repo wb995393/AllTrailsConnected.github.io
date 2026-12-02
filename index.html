@@ -144,12 +144,6 @@
                     fillColor: "#84CC16"
                 },
 
-                protected: {
-                    file: "osm_protected_areas.geojson",
-                    name: "Protected Areas",
-                    color: "#15803D",
-                    fillColor: "#86EFAC"
-                }
 
             }
         };
@@ -173,7 +167,7 @@
                 maxZoom: 19,
                 attribution: "&copy; OpenStreetMap contributors"
             }
-        );
+        ).addTo(map);
 
         // --------------------------------------------------
         // 3. CREATE FEATURE GROUPS
@@ -200,16 +194,6 @@
                     fillColor: layer.fillColor,
                     fillOpacity: 0.25,
                     weight: 1.2
-                };
-            }
-
-            if (layerKey === "protected") {
-                return {
-                    color: layer.color,
-                    fillColor: layer.fillColor,
-                    fillOpacity: 0.15,
-                    weight: 1.5,
-                    dashArray: "5, 4"
                 };
             }
 
@@ -283,11 +267,18 @@
 
                 });
 
+                // Keep the feature count attached to this exact layer.
+                // This remains correct even if another requested file fails.
+                geojsonLayer.featureCount = Array.isArray(geojson.features)
+                    ? geojson.features.length
+                    : 0;
+
                 overlayLayers[config.name] = geojsonLayer;
 
                 loadedLayers.push({
+                    layer: geojsonLayer,
                     name: config.name,
-                    count: geojson.features.length
+                    count: geojsonLayer.featureCount
                 });
 
                 return geojsonLayer;
@@ -319,7 +310,7 @@
 
             let totalFeatures = 0;
 
-            results.forEach((layer, index) => {
+            results.forEach(layer => {
 
                 if (!layer) return;
 
@@ -329,7 +320,7 @@
                 // Collect features for calculating map extent
                 mapBounds.addLayer(layer);
 
-                totalFeatures += loadedLayers[index]?.count || 0;
+                totalFeatures += layer.featureCount || 0;
 
             });
 
@@ -410,11 +401,6 @@
                     Parks / Open Space
                 </div>
 
-                <div>
-                    <span class="legend-color"
-                        style="background:#15803D"></span>
-                    Protected Areas
-                </div>
             `;
 
             return div;
