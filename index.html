@@ -1,11 +1,10 @@
-
 <!DOCTYPE html>
 <html lang="en">
 <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
 
-    <title>AllTrails Connected | Los Angeles River Pilot</title>
+    <title>AllTrails Connected | City of Los Angeles</title>
 
     <!-- Leaflet -->
     <link
@@ -94,8 +93,8 @@
 
     <div id="header">
         <div>
-            <h1>AllTrails Connected</h1>
-            <p>Los Angeles River | Connectivity Pilot</p>
+            <h1>AllTrailsConnected</h1>
+            <p>City of Los Angeles | Citywide Trail and Street Connectivity</p>
         </div>
     </div>
 
@@ -114,49 +113,56 @@
 
         const CONFIG = {
 
-            // Initial map location: Los Angeles River
-            center: [34.0522, -118.2437],
-            zoom: 12,
+   	 // Initial map location: City of Los Angeles
+   	 center: [34.0522, -118.2437],
+   	 zoom: 10,
 
-            // GeoJSON files exported from la_river_osm.gpkg
-            dataDirectory: "./data/geojson/",
+    	// Citywide GeoJSON exports
+    	dataDirectory: "./data/geojson/citywide/",
 
-            layers: {
+   	layers: {
 
-                trails: {
-                    file: "osm_paths.geojson",
-                    name: "Existing Trails / Paths",
-                    color: "#D97706",
-                    weight: 3
-                },
+        trails: {
+            file: "osm_paths.geojson",
+            name: "Existing Trails / Paths",
+            color: "#D97706",
+            weight: 2
+        },
 
-                streets: {
-                    file: "osm_streets.geojson",
-                    name: "Street Network",
-                    color: "#64748B",
-                    weight: 1.5
-                },
+        streets: {
+            file: "osm_streets.geojson",
+            name: "Street Network",
+            color: "#64748B",
+            weight: 1
+        },
 
-                parks: {
-                    file: "osm_parks.geojson",
-                    name: "Parks / Open Space",
-                    color: "#65A30D",
-                    fillColor: "#84CC16"
-                },
+        parks: {
+            file: "osm_parks.geojson",
+            name: "Parks / Open Space",
+            color: "#65A30D",
+            fillColor: "#84CC16"
+        },
 
-
+        boundary: {
+            file: "la_city_boundary.geojson",
+            name: "City of Los Angeles Boundary",
+            color: "#263B35",
+            weight: 3
             }
-        };
 
+        }
+    };
 
         // --------------------------------------------------
         // 2. INITIALIZE MAP
         // --------------------------------------------------
 
-        const map = L.map("map").setView(
-            CONFIG.center,
-            CONFIG.zoom
-        );
+        const map = L.map("map", {
+    		preferCanvas: true
+	}).setView(
+    		CONFIG.center,
+   	 	CONFIG.zoom
+	);
 
 
         // Basemap options
@@ -184,25 +190,34 @@
         // 4. DEFINE FEATURE STYLES
         // --------------------------------------------------
 
-        function getLayerStyle(layerKey) {
+    function getLayerStyle(layerKey) {
 
-            const layer = CONFIG.layers[layerKey];
+        const layer = CONFIG.layers[layerKey];
 
-            if (layerKey === "parks") {
-                return {
-                    color: layer.color,
-                    fillColor: layer.fillColor,
-                    fillOpacity: 0.25,
-                    weight: 1.2
-                };
-            }
+        if (layerKey === "parks") {
+            return {
+                color: layer.color,
+                fillColor: layer.fillColor,
+                fillOpacity: 0.25,
+                weight: 1.2
+            };
+        }
 
+        if (layerKey === "boundary") {
             return {
                 color: layer.color,
                 weight: layer.weight,
-                opacity: 0.85
+                opacity: 0.9,
+                fill: false
             };
         }
+
+        return {
+            color: layer.color,
+            weight: layer.weight,
+            opacity: 0.75
+        };
+    }
 
 
         // --------------------------------------------------
