@@ -1,12 +1,23 @@
 {
   "project_name": "AllTrails Connected",
-  "pilot_name": "Los Angeles River corridor",
-  "place_query": "Los Angeles River, Los Angeles County, California, USA",
+  "pilot_name": "City of Los Angeles citywide study area",
+  "place_query": "City of Los Angeles, California, USA",
   "working_crs": "EPSG:26911",
   "source_crs": "EPSG:4326",
-  "output_gpkg": "data/source/la_river_osm.gpkg",
-  "manifest_path": "data/processed/acquisition_manifest.json",
-  "web_geojson_dir": "data/geojson",
+  "study_area": {
+    "name": "City of Los Angeles",
+    "source_boundary": "data/source/boundaries/la_city_boundary.geojson",
+    "boundary_gpkg": "data/processed/la_citywide_boundary.gpkg",
+    "boundary_layer": "la_city_boundary",
+    "buffer_ring_layer": "la_city_buffer_ring",
+    "analysis_area_layer": "la_city_analysis_area",
+    "working_crs": "EPSG:26911",
+    "buffer_distance_m": 804.672,
+    "buffer_distance_miles": 0.5
+  },
+  "output_gpkg": "data/source/la_citywide_osm.gpkg",
+  "manifest_path": "data/processed/citywide_acquisition_manifest.json",
+  "web_geojson_dir": "data/geojson/citywide",
   "web_export": {
     "simplify_tolerance_m": 2.0
   },
@@ -14,11 +25,38 @@
     "network_type": "all",
     "timeout_seconds": 300,
     "retain_all": true,
-    "simplify": false
+    "simplify": false,
+    "query_grid_size_meters": 5000,
+    "query_max_retries": 6,
+    "query_retry_delay_seconds": 15,
+    "query_min_cell_size_meters": 1000
   },
   "layers": {
     "trails_and_paths": "osm_trails_paths",
     "streets": "osm_streets",
     "parks": "osm_parks"
+  },
+  "gtfs": {
+    "download_if_missing": true,
+    "force_download": false,
+    "timeout_seconds": 180,
+    "manifest_path": "data/processed/gtfs_manifest.json",
+    "processed_dir": "data/processed/gtfs",
+    "staging_dir": "data/staging/gtfs",
+    "web_geojson_dir": "data/geojson",
+    "feeds": {
+      "bus": {
+        "name": "LA Metro Bus",
+        "url": "https://gitlab.com/LACMTA/gtfs_bus/raw/master/gtfs_bus.zip",
+        "source_dir": "data/source/gtfs/bus",
+        "filename": "metro_bus.zip"
+      },
+      "rail": {
+        "name": "LA Metro Rail",
+        "url": "https://gitlab.com/LACMTA/gtfs_rail/raw/master/gtfs_rail.zip",
+        "source_dir": "data/source/gtfs/rail",
+        "filename": "metro_rail.zip"
+      }
+    }
   }
 }

@@ -12,8 +12,26 @@ data/processed/*
 !data/raw/.gitkeep
 !data/staging/.gitkeep
 !data/processed/.gitkeep
+
 # Large GeoJSON source files - not committed to regular Git
 /osm_paths.geojson
 /osm_streets.geojson
 frontend/public/data/geojson/osm_streets.geojson
 frontend/public/data/geojson/osm_paths.geojson
+
+# Local source data and acquisition outputs
+data/source/*
+!data/source/.gitkeep
+
+# Original, unoptimized supplemental GeoJSON exports
+data/geojson/citywide_supplemental/
+
+# GTFS-derived web exports (keep local)
+data/geojson/metro_*.geojson
+
+# Local OSMnx cache
+scripts/cache/
+
+# Duplicate frontend data copies (root data/geojson is authoritative)
+frontend/public/data/geojson/osm_paths.geojson
+frontend/public/data/geojson/osm_streets.geojson

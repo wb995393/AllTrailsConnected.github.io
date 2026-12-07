@@ -15,7 +15,7 @@ SRC = ROOT / "src"
 if str(SRC) not in sys.path:
     sys.path.insert(0, str(SRC))
 
-from alltrails_connected.acquisition import acquire_osm_pilot
+from alltrails_connected.acquisition import acquire_osm_citywide
 
 
 logging.basicConfig(
@@ -26,10 +26,10 @@ LOG = logging.getLogger("acquire_osm")
 
 
 def main() -> None:
-    """Run acquisition; GeoJSON export is handled once inside acquisition.py."""
-    LOG.info("Starting AllTrails Connected OSM acquisition.")
-    result = acquire_osm_pilot()
-    LOG.info("Acquisition and web GeoJSON export completed successfully.")
+    """Run citywide acquisition and export web GeoJSON files."""
+    LOG.info("Starting AllTrails Connected citywide OSM acquisition.")
+    result = acquire_osm_citywide()
+    LOG.info("Citywide acquisition and web GeoJSON export completed.")
     LOG.info("GeoPackage: %s", result.get("output_geopackage"))
     LOG.info("Web GeoJSON directory: %s", result.get("web_geojson_directory"))
     LOG.info("Feature counts: %s", result.get("feature_counts"))
