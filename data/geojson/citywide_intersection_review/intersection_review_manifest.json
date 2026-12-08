@@ -1,0 +1,148 @@
+{
+  "project": "AllTrails Connected",
+  "stage": "intersection_review_web_export",
+  "created_utc": "2026-12-08T19:08:15.064727+00:00",
+  "description": "Priority-separated web GeoJSON exports of intersection review locations. These are investigation locations, not verified physical intersections or confirmed network connections.",
+  "source": {
+    "file": "data\\processed\\network\\intersection_audit\\grouped\\review\\review_priority\\intersection_review_priority.gpkg",
+    "layer": "intersection_review_priority",
+    "feature_count": 301336,
+    "crs": "EPSG:26911",
+    "sha256": "1278c6c8e5103e49763d6c245b9cf95f34e94cc1d110f4e9a9e3ae49ee2d2af1"
+  },
+  "output": {
+    "directory": "data\\geojson\\citywide_intersection_review",
+    "format": "GeoJSON",
+    "crs": "EPSG:4326",
+    "geometry_type": "Point",
+    "attribute_count": 53,
+    "attributes": [
+      "location_id",
+      "location_confidence",
+      "classification_count",
+      "classification_list",
+      "confidence_pair_event_count",
+      "pair_event_count_audit",
+      "pair_events_with_restricted",
+      "pair_events_with_both_restricted",
+      "pair_events_with_conditional",
+      "pair_events_with_both_conditional",
+      "pair_events_with_review_required",
+      "pair_events_with_both_review_required",
+      "pair_events_with_sidepath_required",
+      "pair_events_with_both_sidepath_required",
+      "has_restricted_edge",
+      "has_both_restricted_edges",
+      "has_conditional_edge",
+      "has_both_conditional_edges",
+      "has_review_required_edge",
+      "has_both_review_required_edges",
+      "has_sidepath_required_edge",
+      "has_both_sidepath_required_edges",
+      "crossing_evidence",
+      "nearest_control_distance_m",
+      "matched_control_count",
+      "distance_band",
+      "control_highway",
+      "control_crossing",
+      "control_traffic_signals",
+      "control_crossing_signals",
+      "control_kerb",
+      "control_tactile_paving",
+      "control_button_operated",
+      "has_control_within_20m",
+      "pair_event_count",
+      "pair_classification_count",
+      "unique_edge_count",
+      "structural_evidence_category",
+      "has_direct_structural_evidence",
+      "has_nearby_structural_evidence",
+      "has_any_structural_evidence",
+      "has_structural_evidence_record",
+      "has_restricted_access_evidence",
+      "has_conditional_access_evidence",
+      "has_access_review_evidence",
+      "has_any_access_evidence",
+      "has_crossing_control_evidence",
+      "has_nearby_control_flag",
+      "has_any_crossing_evidence",
+      "has_intersection_complexity_evidence",
+      "nonstructural_review_signal_count",
+      "review_priority",
+      "review_priority_rank"
+    ]
+  },
+  "priority_summary": {
+    "P1_direct_structural_review": {
+      "label": "P1 - Direct structural review",
+      "rank": 1,
+      "filename": "intersection_review_p1.geojson",
+      "feature_count": 2180,
+      "file_size_bytes": 4248560,
+      "file_size_mb": 4.052,
+      "sha256": "6e00c1f410d6b5637a6ad0f5cb25145f8771a63de5ed45b8618bab0614bbe506",
+      "validation": {
+        "passed": true,
+        "feature_count": 2180,
+        "crs": "EPSG:4326",
+        "geometry_type": "Point",
+        "attribute_count": 53
+      }
+    },
+    "P2_multiple_evidence_review": {
+      "label": "P2 - Multiple evidence review",
+      "rank": 2,
+      "filename": "intersection_review_p2.geojson",
+      "feature_count": 58260,
+      "file_size_bytes": 113586926,
+      "file_size_mb": 108.325,
+      "sha256": "5fabcc58c5275dfe6c9763146c3060e38108fee08f2f7571930cc32c77f15a75",
+      "validation": {
+        "passed": true,
+        "feature_count": 58260,
+        "crs": "EPSG:4326",
+        "geometry_type": "Point",
+        "attribute_count": 53
+      }
+    },
+    "P3_single_evidence_review": {
+      "label": "P3 - Single evidence review",
+      "rank": 3,
+      "filename": "intersection_review_p3.geojson",
+      "feature_count": 181992,
+      "file_size_bytes": 354441177,
+      "file_size_mb": 338.021,
+      "sha256": "c01f1a36d34518e891815459c99d3ac068f1ad9baae03edcd0e15692193f0fd6",
+      "validation": {
+        "passed": true,
+        "feature_count": 181992,
+        "crs": "EPSG:4326",
+        "geometry_type": "Point",
+        "attribute_count": 53
+      }
+    },
+    "P4_standard_unresolved_review": {
+      "label": "P4 - Standard unresolved review",
+      "rank": 4,
+      "filename": "intersection_review_p4.geojson",
+      "feature_count": 58904,
+      "file_size_bytes": 114392204,
+      "file_size_mb": 109.093,
+      "sha256": "39f404468a010b8319498fbdc5a557eff4ab6faee3c08dfb03d8ef5dec57422e",
+      "validation": {
+        "passed": true,
+        "feature_count": 58904,
+        "crs": "EPSG:4326",
+        "geometry_type": "Point",
+        "attribute_count": 53
+      }
+    }
+  },
+  "total_exported_features": 301336,
+  "validation": {
+    "overall": "PASS",
+    "all_priority_layers_passed": true,
+    "all_source_ids_exported_once": true,
+    "source_data_modified": false
+  }
+}
