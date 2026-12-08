@@ -1,0 +1,239 @@
+{
+  "project": "AllTrails Connected",
+  "stage": "intersection_review_web_sharding",
+  "created_utc": "2026-12-08T19:17:22.666293+00:00",
+  "source": {
+    "file": "data\\processed\\network\\intersection_audit\\grouped\\review\\review_priority\\intersection_review_priority.gpkg",
+    "layer": "intersection_review_priority",
+    "feature_count": 301336,
+    "crs": "EPSG:26911",
+    "sha256": "1278c6c8e5103e49763d6c245b9cf95f34e94cc1d110f4e9a9e3ae49ee2d2af1"
+  },
+  "web_crs": "EPSG:4326",
+  "max_shard_bytes": 47185920,
+  "max_shard_mib": 45.0,
+  "total_exported_features": 301336,
+  "priority_layers": {
+    "p1": {
+      "priority_value": "P1_direct_structural_review",
+      "label": "P1 - Direct Structural Review",
+      "feature_count": 2180,
+      "shard_count": 1,
+      "shards": [
+        {
+          "file": "intersection_review_p1_part_001.geojson",
+          "feature_count": 2180,
+          "size_bytes": 4248571,
+          "size_mib": 4.052,
+          "sha256": "9b3aab1579b6d8ba945c8aa79798cb483d9ae7c23abf90f9263fbdd08d330126"
+        }
+      ]
+    },
+    "p2": {
+      "priority_value": "P2_multiple_evidence_review",
+      "label": "P2 - Multiple Evidence Review",
+      "feature_count": 58260,
+      "shard_count": 5,
+      "shards": [
+        {
+          "file": "intersection_review_p2_part_001.geojson",
+          "feature_count": 12000,
+          "size_bytes": 23405819,
+          "size_mib": 22.322,
+          "sha256": "b1c9962a5311baf1d15754c3a1410637f40bf90532908017d5efc105204bd6c1"
+        },
+        {
+          "file": "intersection_review_p2_part_002.geojson",
+          "feature_count": 12000,
+          "size_bytes": 23393198,
+          "size_mib": 22.309,
+          "sha256": "23dc874677a00f8117ea0cd706deba01323de5224e79a7c6edb7ce58fa72f158"
+        },
+        {
+          "file": "intersection_review_p2_part_003.geojson",
+          "feature_count": 12000,
+          "size_bytes": 23394816,
+          "size_mib": 22.311,
+          "sha256": "0b0bd984e0b87cd91fed75a6d3c69fd3f5e0899da008c6dfc285654c151d619a"
+        },
+        {
+          "file": "intersection_review_p2_part_004.geojson",
+          "feature_count": 12000,
+          "size_bytes": 23387624,
+          "size_mib": 22.304,
+          "sha256": "a1e63fce19f65592678cc2f34fc8c41888a7cb856fe15830bf7a994ffa010393"
+        },
+        {
+          "file": "intersection_review_p2_part_005.geojson",
+          "feature_count": 10260,
+          "size_bytes": 20006196,
+          "size_mib": 19.079,
+          "sha256": "b4517a17f71a9f07d4d86dc15d928c6208392ca594fc751b789e195fec07eae3"
+        }
+      ]
+    },
+    "p3": {
+      "priority_value": "P3_single_evidence_review",
+      "label": "P3 - Single Evidence Review",
+      "feature_count": 181992,
+      "shard_count": 16,
+      "shards": [
+        {
+          "file": "intersection_review_p3_part_001.geojson",
+          "feature_count": 12000,
+          "size_bytes": 23299177,
+          "size_mib": 22.22,
+          "sha256": "2a2bfcb48c069c0e9ca5add9bb9b40887612aadecf2c255258c9bd10ebbba01f"
+        },
+        {
+          "file": "intersection_review_p3_part_002.geojson",
+          "feature_count": 12000,
+          "size_bytes": 23320540,
+          "size_mib": 22.24,
+          "sha256": "b309db1071541b23fcc54464a045fe0f03caf84f3ada5aa25b7fa13539c46193"
+        },
+        {
+          "file": "intersection_review_p3_part_003.geojson",
+          "feature_count": 12000,
+          "size_bytes": 23332706,
+          "size_mib": 22.252,
+          "sha256": "a684d88b4a7b3a97ff324a4f08237d46658c112685ad3fd3cb44c1c6a0fc931e"
+        },
+        {
+          "file": "intersection_review_p3_part_004.geojson",
+          "feature_count": 12000,
+          "size_bytes": 23376884,
+          "size_mib": 22.294,
+          "sha256": "164b9c7d06953cb9081af0e81967db7caa55d16c59b565201119c1605d41b385"
+        },
+        {
+          "file": "intersection_review_p3_part_005.geojson",
+          "feature_count": 12000,
+          "size_bytes": 23378545,
+          "size_mib": 22.296,
+          "sha256": "e8e471a7b248a5084e21745af0d94fd368f33243d32cc1220253038a7f69b41c"
+        },
+        {
+          "file": "intersection_review_p3_part_006.geojson",
+          "feature_count": 12000,
+          "size_bytes": 23384559,
+          "size_mib": 22.301,
+          "sha256": "343dda66d0b407f87b037125147e3cf466b8c40e639227adfe65f2df69fed060"
+        },
+        {
+          "file": "intersection_review_p3_part_007.geojson",
+          "feature_count": 12000,
+          "size_bytes": 23374167,
+          "size_mib": 22.291,
+          "sha256": "3e065fbf53af7f06b2b44230bec62abbc44f798dd04cc21b392adbbfdd4ab7a9"
+        },
+        {
+          "file": "intersection_review_p3_part_008.geojson",
+          "feature_count": 12000,
+          "size_bytes": 23378397,
+          "size_mib": 22.295,
+          "sha256": "2515ecb1828a9e366de1dd2d00f78e74bdbd9c4f5fadd85c034ba88f19b2a8d7"
+        },
+        {
+          "file": "intersection_review_p3_part_009.geojson",
+          "feature_count": 12000,
+          "size_bytes": 23387555,
+          "size_mib": 22.304,
+          "sha256": "cc1a3365ab45fafd4fc0c322d9f98aef622746ebc2c1c4021f0bc7aee79bf287"
+        },
+        {
+          "file": "intersection_review_p3_part_010.geojson",
+          "feature_count": 12000,
+          "size_bytes": 23396198,
+          "size_mib": 22.312,
+          "sha256": "ef756a1d23648909ae84660799c0dbe2b6fa1f545ddce9e6fc90964b3a891fb4"
+        },
+        {
+          "file": "intersection_review_p3_part_011.geojson",
+          "feature_count": 12000,
+          "size_bytes": 23394155,
+          "size_mib": 22.31,
+          "sha256": "7d646423bab2a2f69824faf2c84233790fe701162dbec74b62fb7136a09ec895"
+        },
+        {
+          "file": "intersection_review_p3_part_012.geojson",
+          "feature_count": 12000,
+          "size_bytes": 23383215,
+          "size_mib": 22.3,
+          "sha256": "ce9b16cedcba7948c2079d09c8e307342b2d4dbaf4471ff62c6d1081f40ca1cd"
+        },
+        {
+          "file": "intersection_review_p3_part_013.geojson",
+          "feature_count": 12000,
+          "size_bytes": 23394894,
+          "size_mib": 22.311,
+          "sha256": "a1fcd60135f8817c4aa469b0484ff5be3b15c4366adaf6f4f8e0bad58fde1456"
+        },
+        {
+          "file": "intersection_review_p3_part_014.geojson",
+          "feature_count": 12000,
+          "size_bytes": 23411065,
+          "size_mib": 22.327,
+          "sha256": "14edd987c1b1391a16c35dcf1eebb1ba3406ce7558e2867ca5c72447018a1db7"
+        },
+        {
+          "file": "intersection_review_p3_part_015.geojson",
+          "feature_count": 12000,
+          "size_bytes": 23355182,
+          "size_mib": 22.273,
+          "sha256": "9dc83fe874f95d7c9db9389473435b981b5293f9ef32b76b0867bfc305ef2951"
+        },
+        {
+          "file": "intersection_review_p3_part_016.geojson",
+          "feature_count": 1992,
+          "size_bytes": 3876634,
+          "size_mib": 3.697,
+          "sha256": "19dac0de3720c925dee4991faa19d3295a84e472f7e487181a02a924f9e548b7"
+        }
+      ]
+    },
+    "p4": {
+      "priority_value": "P4_standard_unresolved_review",
+      "label": "P4 - Standard Unresolved Review",
+      "feature_count": 58904,
+      "shard_count": 5,
+      "shards": [
+        {
+          "file": "intersection_review_p4_part_001.geojson",
+          "feature_count": 12000,
+          "size_bytes": 23303677,
+          "size_mib": 22.224,
+          "sha256": "30cf7ae33a627a3c44990dd0a77a2055b62e3c31389f216d0773682c1ee71e88"
+        },
+        {
+          "file": "intersection_review_p4_part_002.geojson",
+          "feature_count": 12000,
+          "size_bytes": 23304839,
+          "size_mib": 22.225,
+          "sha256": "da49b65f23f1c21426196bcba6d67a7f102b110d49b9c92a74912aad6a4543f6"
+        },
+        {
+          "file": "intersection_review_p4_part_003.geojson",
+          "feature_count": 12000,
+          "size_bytes": 23304115,
+          "size_mib": 22.225,
+          "sha256": "f9bce2ba608bdcf4d7ae9ac3afc0df81403ea4422cc37ffd773b650abe72c654"
+        },
+        {
+          "file": "intersection_review_p4_part_004.geojson",
+          "feature_count": 12000,
+          "size_bytes": 23304505,
+          "size_mib": 22.225,
+          "sha256": "94a436d19f700ec93a8b907580f7c419538c0e5e04e9cf71c4b5dc813e1125a1"
+        },
+        {
+          "file": "intersection_review_p4_part_005.geojson",
+          "feature_count": 10904,
+          "size_bytes": 21175795,
+          "size_mib": 20.195,
+          "sha256": "3fbe01eb608bd8f56e03e368c83753944a50d4c81eb584df1fc01a4d21b3fb78"
+        }
+      ]
+    }
+  }
+}
