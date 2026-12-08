@@ -3,31 +3,31 @@
 <html lang="en">
 
 <head>
-    <meta charset="UTF-8" />
-    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
 
-    <title>AllTrails Connected | City of Los Angeles</title>
+    <title>AllTrails Connected | Los Angeles Citywide Connectivity</title>
 
-    <!-- Leaflet -->
     <link
         rel="stylesheet"
         href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css"
-    />
+    >
 
     <style>
-
         * {
             box-sizing: border-box;
         }
 
+        html,
         body {
+            height: 100%;
             margin: 0;
             font-family: Arial, sans-serif;
             background: #f5f5f5;
         }
 
         #header {
-            height: 65px;
+            min-height: 65px;
             padding: 12px 22px;
             background: #263b35;
             color: white;
@@ -52,35 +52,56 @@
             width: 100%;
         }
 
+        
         .legend {
             background: white;
-            padding: 12px 15px;
-            border-radius: 6px;
-            box-shadow: 0 1px 6px rgba(0,0,0,0.2);
-            line-height: 23px;
-            font-size: 12px;
+            padding: 7px 9px;
+            border-radius: 5px;
+            box-shadow: 0 1px 5px rgba(0, 0, 0, 0.18);
+            line-height: 16px;
+            font-size: 10px;
+            max-width: 210px;
+            max-height: 38vh;
+            overflow-y: auto;
         }
 
         .legend h3 {
-            margin: 0 0 7px;
-            font-size: 14px;
+            margin: 0 0 4px;
+            font-size: 11px;
         }
 
-        .legend-color {
+        .legend-section {
+            margin-top: 4px;
+            padding-top: 3px;
+            border-top: 1px solid #e5e7eb;
+            font-weight: bold;
+            color: #374151;
+        }
+
+        .legend-line {
             display: inline-block;
-            width: 19px;
-            height: 4px;
-            margin-right: 8px;
+            width: 15px;
+            height: 3px;
+            margin-right: 5px;
             vertical-align: middle;
         }
 
-        .legend-symbol {
+        .legend-dot {
             display: inline-block;
-            width: 10px;
-            height: 10px;
-            margin-right: 12px;
+            width: 8px;
+            height: 8px;
             border-radius: 50%;
+            margin: 0 7px 0 3px;
             vertical-align: middle;
+        }
+
+        .legend-note {
+            margin-top: 5px;
+            padding-top: 4px;
+            border-top: 1px solid #e5e7eb;
+            color: #555;
+            font-size: 9px;
+            line-height: 1.3;
         }
 
         #status {
@@ -88,54 +109,145 @@
             bottom: 25px;
             left: 12px;
             z-index: 1000;
+            max-width: min(520px, calc(100vw - 24px));
+            max-height: 25vh;
+            overflow-y: auto;
             background: white;
             padding: 8px 12px;
             border-radius: 5px;
             font-size: 11px;
-            box-shadow: 0 1px 5px rgba(0,0,0,0.2);
-            max-width: calc(100% - 24px);
+            line-height: 1.45;
+            box-shadow: 0 1px 5px rgba(0, 0, 0, 0.2);
         }
 
         .leaflet-popup-content {
-            font-size: 13px;
-        }
-
-        .leaflet-control-layers {
+            font-size: 12px;
+            line-height: 1.45;
             max-height: 65vh;
             overflow-y: auto;
         }
 
-    </style>
+        .review-popup {
+            min-width: 245px;
+            max-width: 360px;
+        }
 
+        .review-popup h3 {
+            margin: 0 0 5px;
+            font-size: 14px;
+        }
+
+        .review-popup .priority-banner {
+            padding: 5px 7px;
+            margin: 5px 0 8px;
+            color: white;
+            font-weight: bold;
+            border-radius: 3px;
+        }
+
+        .review-popup .caution {
+            margin: 8px 0;
+            padding: 7px;
+            background: #fff7ed;
+            border-left: 3px solid #ea580c;
+            font-size: 11px;
+        }
+
+        .popup-section-title {
+            margin: 9px 0 3px;
+            padding-bottom: 2px;
+            border-bottom: 1px solid #e5e7eb;
+            font-weight: bold;
+            color: #263b35;
+        }
+
+        .popup-row {
+            display: grid;
+            grid-template-columns: 48% 52%;
+            gap: 4px;
+            padding: 2px 0;
+            overflow-wrap: anywhere;
+        }
+
+        .popup-key {
+            color: #555;
+            font-weight: bold;
+        }
+
+        .popup-value {
+            color: #111827;
+        }
+
+        .review-popup details {
+            margin-top: 9px;
+            border-top: 1px solid #e5e7eb;
+            padding-top: 6px;
+        }
+
+        .review-popup summary {
+            cursor: pointer;
+            font-weight: bold;
+        }
+
+        @media (max-width: 650px) {
+            #header {
+                padding: 10px 14px;
+            }
+
+            #header h1 {
+                font-size: 18px;
+            }
+
+            #header p {
+                font-size: 11px;
+            }
+
+            .leaflet-control-layers {
+                max-width: 205px;
+                font-size: 11px;
+            }
+
+            
+            .legend {
+                max-width: 165px;
+                max-height: 32vh;
+                padding: 6px 8px;
+                font-size: 9px;
+                line-height: 14px;
+            }
+
+            #status {
+                bottom: 12px;
+            }
+        }
+    </style>
 </head>
 
 <body>
 
     <div id="header">
-
         <div>
-            <h1>AllTrailsConnected</h1>
-
+            <h1>AllTrails Connected</h1>
             <p>
                 City of Los Angeles |
-                Citywide Trail and Street Connectivity
+                Pedestrian and Trail Connectivity Study
             </p>
         </div>
-
     </div>
 
     <div id="map"></div>
 
-    <div id="status">Loading spatial data...</div>
+    <div id="status">
+        Loading citywide spatial data...
+    </div>
 
-    <!-- Leaflet -->
     <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"></script>
 
     <script>
 
-        // --------------------------------------------------
+        // ============================================================
         // 1. PROJECT CONFIGURATION
-        // --------------------------------------------------
+        // ============================================================
 
         const CONFIG = {
 
@@ -143,89 +255,132 @@
 
             zoom: 10,
 
-            // Existing baseline GeoJSON directory
-            dataDirectory: "./data/geojson/citywide/",
+            directories: {
 
-            // Supplemental optimized GeoJSON directory
-            supplementalDirectory:
-                "./data/geojson/citywide_supplemental_web/",
+                baseline: "./data/geojson/citywide/",
 
-            layers: {
+                supplemental:
+                    "./data/geojson/citywide_supplemental_web/",
+
+                review:
+                    "./data/geojson/citywide_intersection_review/"
+            },
+
+            baselineLayers: {
 
                 trails: {
                     file: "osm_paths.geojson",
                     name: "Existing Trails / Paths",
                     color: "#D97706",
-                    weight: 2
+                    weight: 2.2,
+                    type: "line"
                 },
 
                 streets: {
                     file: "osm_streets.geojson",
                     name: "Street Network",
                     color: "#64748B",
-                    weight: 1
+                    weight: 1.0,
+                    type: "line"
                 },
 
                 parks: {
                     file: "osm_parks.geojson",
                     name: "Parks / Open Space",
                     color: "#65A30D",
-                    fillColor: "#84CC16"
+                    fillColor: "#84CC16",
+                    weight: 1.0,
+                    type: "polygon"
                 },
 
                 boundary: {
                     file: "la_city_boundary.geojson",
                     name: "City of Los Angeles Boundary",
                     color: "#263B35",
-                    weight: 3
+                    weight: 2.0,
+                    fillOpacity: 0,
+                    type: "boundary"
                 }
-
             },
 
             supplementalLayers: {
 
                 barriers: {
                     file: "osm_barriers.geojson",
-                    name: "Barriers",
+                    name: "Mapped Barriers",
                     color: "#78716C",
-                    weight: 1.5,
-                    radius: 4
+                    weight: 2,
+                    radius: 3
                 },
 
                 entrances: {
                     file: "osm_entrances.geojson",
-                    name: "Entrances",
+                    name: "Mapped Entrances",
                     color: "#16A34A",
-                    weight: 2,
-                    radius: 5
+                    weight: 1,
+                    radius: 4
                 },
 
                 crossings: {
                     file: "osm_crossings_controls.geojson",
-                    name: "Crossings and Controls",
+                    name: "Crossings / Traffic Controls",
                     color: "#2563EB",
-                    weight: 2,
+                    weight: 1.5,
                     radius: 4
                 }
+            },
 
-            }
+            reviewLayers: {
 
+                p1: {
+                    name: "P1 - Direct Structural Review",
+                    priorityValue: "P1_direct_structural_review",
+                    color: "#DC2626",
+                    radius: 5
+                },
+
+                p2: {
+                    name: "P2 - Multiple Evidence Review",
+                    priorityValue: "P2_multiple_evidence_review",
+                    color: "#EA580C",
+                    radius: 4
+                },
+
+                p3: {
+                    name: "P3 - Single Evidence Review",
+                    priorityValue: "P3_single_evidence_review",
+                    color: "#D97706",
+                    radius: 3.5
+                },
+
+                p4: {
+                    name: "P4 - Standard Unresolved Review",
+                    priorityValue: "P4_standard_unresolved_review",
+                    color: "#64748B",
+                    radius: 3
+                }
+            },
+
+            reviewManifest:
+                "intersection_review_shard_manifest.json"
         };
 
 
-        // --------------------------------------------------
+        // ============================================================
         // 2. INITIALIZE MAP
-        // --------------------------------------------------
+        // ============================================================
 
         const map = L.map("map", {
-            preferCanvas: true
+            preferCanvas: true,
+            zoomControl: true
         }).setView(
             CONFIG.center,
             CONFIG.zoom
         );
 
-
-        // Basemap
+        const canvasRenderer = L.canvas({
+            padding: 0.5
+        });
 
         const osmBasemap = L.tileLayer(
             "https://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png",
@@ -236,47 +391,75 @@
         ).addTo(map);
 
 
-        // --------------------------------------------------
-        // 3. CREATE LAYER COLLECTIONS
-        // --------------------------------------------------
+        // ============================================================
+        // 3. LAYER REGISTRIES AND STATUS
+        // ============================================================
 
         const overlayLayers = {};
 
-        const loadedLayers = [];
+        const lazyLayerGroups = {};
 
-        const mapBounds = L.featureGroup();
+        const lazyLayerState = {};
 
-        const supplementalState = {};
+        const loadedLayerCounts = {};
 
-        let baselineFeatureCount = 0;
+        const failedLayerNames = new Set();
 
-        let supplementalFeatureCount = 0;
+        const baselineBounds = L.featureGroup();
 
 
-        // --------------------------------------------------
-        // 4. STATUS DISPLAY
-        // --------------------------------------------------
+        function setStatus(message) {
 
-        function updateStatus(message) {
-
-            document.getElementById("status").innerText = message;
-
+            document.getElementById("status").textContent =
+                message;
         }
 
 
-        function updateFeatureStatus() {
+        function updateStatus() {
 
-            updateStatus(
-                `${baselineFeatureCount.toLocaleString()} baseline features | ` +
-                `${supplementalFeatureCount.toLocaleString()} supplemental features loaded`
+            const totalFeatures = Object.values(
+                loadedLayerCounts
+            ).reduce(
+                (sum, count) => sum + count,
+                0
             );
 
+            const baselineCount = Object.keys(
+                CONFIG.baselineLayers
+            ).filter(
+                key =>
+                    loadedLayerCounts[
+                        "baseline:" + key
+                    ] !== undefined
+            ).length;
+
+            const lazyCount = Object.keys(
+                lazyLayerState
+            ).filter(
+                key => lazyLayerState[key].loaded
+            ).length;
+
+            let message =
+                `${totalFeatures.toLocaleString()} features loaded | ` +
+                `${baselineCount}/${Object.keys(
+                    CONFIG.baselineLayers
+                ).length} base layers | ` +
+                `${lazyCount} optional layers loaded`;
+
+            if (failedLayerNames.size > 0) {
+
+                message +=
+                    " | Failed: " +
+                    Array.from(failedLayerNames).join(", ");
+            }
+
+            setStatus(message);
         }
 
 
-        // --------------------------------------------------
-        // 5. HTML ESCAPING FOR POPUPS
-        // --------------------------------------------------
+        // ============================================================
+        // 4. HTML AND POPUP HELPERS
+        // ============================================================
 
         function escapeHTML(value) {
 
@@ -290,401 +473,970 @@
                     "'": "&#39;"
                 })[char]
             );
-
         }
 
 
-        // --------------------------------------------------
-        // 6. DEFINE BASELINE FEATURE STYLES
-        // --------------------------------------------------
+        function displayValue(value) {
 
-        function getLayerStyle(layerKey) {
-
-            const layer = CONFIG.layers[layerKey];
-
-            if (layerKey === "parks") {
-
-                return {
-                    color: layer.color,
-                    fillColor: layer.fillColor,
-                    fillOpacity: 0.25,
-                    weight: 1.2
-                };
-
+            if (
+                value === null ||
+                value === undefined ||
+                value === ""
+            ) {
+                return "Not recorded";
             }
 
-            if (layerKey === "boundary") {
+            if (typeof value === "boolean") {
 
-                return {
-                    color: layer.color,
-                    weight: layer.weight,
-                    opacity: 0.9,
-                    fill: false
-                };
-
+                return value ? "Yes" : "No";
             }
 
-            return {
-                color: layer.color,
-                weight: layer.weight,
-                opacity: 0.75
-            };
+            if (typeof value === "object") {
 
+                return JSON.stringify(value);
+            }
+
+            return String(value);
         }
 
 
-        // --------------------------------------------------
-        // 7. SUPPLEMENTAL FEATURE STYLES
-        // --------------------------------------------------
+        function popupRow(label, value) {
 
-        function getSupplementalStyle(layerKey) {
-
-            const layer =
-                CONFIG.supplementalLayers[layerKey];
-
-            return {
-
-                color: layer.color,
-
-                weight: layer.weight,
-
-                opacity: 0.85,
-
-                fillColor: layer.color,
-
-                fillOpacity: 0.35
-
-            };
-
+            return (
+                `<div class="popup-row">` +
+                `<span class="popup-key">${escapeHTML(label)}</span>` +
+                `<span class="popup-value">${escapeHTML(
+                    displayValue(value)
+                )}</span>` +
+                `</div>`
+            );
         }
 
 
-        // --------------------------------------------------
-        // 8. SUPPLEMENTAL POINT SYMBOLS
-        // --------------------------------------------------
+        function popupSection(title, rows) {
 
-        function supplementalPointToLayer(
-            layerKey,
-            feature,
-            latlng
-        ) {
+            return (
+                `<div class="popup-section-title">` +
+                `${escapeHTML(title)}` +
+                `</div>` +
+                rows.join("")
+            );
+        }
 
-            const config =
-                CONFIG.supplementalLayers[layerKey];
 
-            return L.circleMarker(
-                latlng,
-                {
-                    radius: config.radius,
+        function genericPopup(layerName, properties) {
+
+            const entries = Object.entries(
+                properties || {}
+            ).slice(0, 15);
+
+            const rows = entries.map(
+                ([key, value]) =>
+                    popupRow(key, value)
+            );
+
+            return (
+                `<strong>${escapeHTML(layerName)}</strong>` +
+                `<div style="margin-top:6px;">` +
+                `${rows.join("") || "No attributes available."}` +
+                `</div>`
+            );
+        }
+
+
+        // ============================================================
+        // 5. INTERSECTION REVIEW POPUP
+        // ============================================================
+
+        function reviewPopup(properties, config) {
+
+            const p = properties || {};
+
+            const summary = [
+
+                popupRow("Location ID", p.location_id),
+
+                popupRow("Review priority", p.review_priority),
+
+                popupRow(
+                    "Location confidence",
+                    p.location_confidence
+                ),
+
+                popupRow(
+                    "Classification count",
+                    p.classification_count
+                ),
+
+                popupRow(
+                    "Classification list",
+                    p.classification_list
+                ),
+
+                popupRow(
+                    "Pair events",
+                    p.pair_event_count
+                ),
+
+                popupRow(
+                    "Pair classifications",
+                    p.pair_classification_count
+                ),
+
+                popupRow(
+                    "Unique edges",
+                    p.unique_edge_count
+                )
+            ];
+
+
+            const structural = [
+
+                popupRow(
+                    "Structural evidence category",
+                    p.structural_evidence_category
+                ),
+
+                popupRow(
+                    "Direct structural evidence",
+                    p.has_direct_structural_evidence
+                ),
+
+                popupRow(
+                    "Nearby structural evidence",
+                    p.has_nearby_structural_evidence
+                ),
+
+                popupRow(
+                    "Any structural evidence",
+                    p.has_any_structural_evidence
+                ),
+
+                popupRow(
+                    "Structural record assessed",
+                    p.has_structural_evidence_record
+                )
+            ];
+
+
+            const access = [
+
+                popupRow(
+                    "Restricted access evidence",
+                    p.has_restricted_access_evidence
+                ),
+
+                popupRow(
+                    "Conditional access evidence",
+                    p.has_conditional_access_evidence
+                ),
+
+                popupRow(
+                    "Access review evidence",
+                    p.has_access_review_evidence
+                ),
+
+                popupRow(
+                    "Any access evidence",
+                    p.has_any_access_evidence
+                ),
+
+                popupRow(
+                    "Restricted pair events",
+                    p.pair_events_with_restricted
+                ),
+
+                popupRow(
+                    "Both restricted",
+                    p.pair_events_with_both_restricted
+                ),
+
+                popupRow(
+                    "Conditional pair events",
+                    p.pair_events_with_conditional
+                ),
+
+                popupRow(
+                    "Both conditional",
+                    p.pair_events_with_both_conditional
+                ),
+
+                popupRow(
+                    "Review-required pair events",
+                    p.pair_events_with_review_required
+                )
+            ];
+
+
+            const crossing = [
+
+                popupRow(
+                    "Crossing evidence",
+                    p.crossing_evidence
+                ),
+
+                popupRow(
+                    "Control within 20 m",
+                    p.has_control_within_20m
+                ),
+
+                popupRow(
+                    "Nearest control distance (m)",
+                    p.nearest_control_distance_m
+                ),
+
+                popupRow(
+                    "Matched control count",
+                    p.matched_control_count
+                ),
+
+                popupRow(
+                    "Highway",
+                    p.control_highway
+                ),
+
+                popupRow(
+                    "Crossing",
+                    p.control_crossing
+                ),
+
+                popupRow(
+                    "Traffic signals",
+                    p.control_traffic_signals
+                ),
+
+                popupRow(
+                    "Crossing signals",
+                    p.control_crossing_signals
+                ),
+
+                popupRow(
+                    "Kerb",
+                    p.control_kerb
+                ),
+
+                popupRow(
+                    "Tactile paving",
+                    p.control_tactile_paving
+                ),
+
+                popupRow(
+                    "Button operated",
+                    p.control_button_operated
+                )
+            ];
+
+
+            const allAttributes = Object.entries(
+                p
+            ).map(
+                ([key, value]) =>
+                    popupRow(key, value)
+            ).join("");
+
+
+            return `
+                <div class="review-popup">
+
+                    <h3>Intersection Review Location</h3>
+
+                    <div
+                        class="priority-banner"
+                        style="background:${config.color}"
+                    >
+                        ${escapeHTML(config.name)}
+                    </div>
+
+                    ${popupSection(
+                        "Location and classification",
+                        summary
+                    )}
+
+                    ${popupSection(
+                        "Structural evidence",
+                        structural
+                    )}
+
+                    ${popupSection(
+                        "Access evidence",
+                        access
+                    )}
+
+                    ${popupSection(
+                        "Crossing-control evidence",
+                        crossing
+                    )}
+
+                    <div class="caution">
+                        This is a grouped review location, not a
+                        verified physical intersection or confirmed
+                        network node. Evidence shown here does not
+                        establish at-grade connectivity, safe crossing
+                        conditions, or pedestrian accessibility.
+                    </div>
+
+                    <details>
+                        <summary>Show all source attributes</summary>
+
+                        <div style="margin-top:6px;">
+                            ${allAttributes}
+                        </div>
+                    </details>
+
+                </div>
+            `;
+        }
+
+
+        // ============================================================
+        // 6. BASELINE GEOJSON STYLE AND BUILDER
+        // ============================================================
+
+        function getBaselineStyle(config) {
+
+            if (config.type === "polygon") {
+
+                return {
+                    color: config.color,
+                    fillColor: config.fillColor,
+                    fillOpacity: 0.22,
+                    weight: config.weight,
+                    opacity: 0.9
+                };
+            }
+
+            if (config.type === "boundary") {
+
+                return {
                     color: config.color,
                     weight: config.weight,
-                    opacity: 0.9,
-                    fillColor: config.color,
-                    fillOpacity: 0.75
+                    opacity: 0.95,
+                    fill: false
+                };
+            }
+
+            return {
+                color: config.color,
+                weight: config.weight,
+                opacity: 0.82
+            };
+        }
+
+
+        function makeBaselineGeoJSON(geojson, config) {
+
+            return L.geoJSON(
+                geojson,
+                {
+                    renderer: canvasRenderer,
+
+                    style: () =>
+                        getBaselineStyle(config),
+
+                    pointToLayer: (feature, latlng) =>
+                        L.circleMarker(
+                            latlng,
+                            {
+                                renderer: canvasRenderer,
+                                radius: 3,
+                                color: config.color,
+                                weight: 1,
+                                fillColor: config.color,
+                                fillOpacity: 0.8
+                            }
+                        ),
+
+                    onEachFeature: (feature, layer) => {
+
+                        layer.bindPopup(
+                            genericPopup(
+                                config.name,
+                                feature.properties || {}
+                            )
+                        );
+                    }
+                }
+            );
+        }
+
+
+        // ============================================================
+        // 7. SUPPLEMENTAL GEOJSON BUILDER
+        // ============================================================
+
+        function makeSupplementalGeoJSON(
+            geojson,
+            config
+        ) {
+
+            return L.geoJSON(
+                geojson,
+                {
+                    renderer: canvasRenderer,
+
+                    style: () => ({
+                        color: config.color,
+                        weight: config.weight,
+                        opacity: 0.9
+                    }),
+
+                    pointToLayer: (feature, latlng) =>
+                        L.circleMarker(
+                            latlng,
+                            {
+                                renderer: canvasRenderer,
+                                radius: config.radius,
+                                color: config.color,
+                                weight: 1,
+                                fillColor: config.color,
+                                fillOpacity: 0.9
+                            }
+                        ),
+
+                    onEachFeature: (feature, layer) => {
+
+                        layer.bindPopup(
+                            genericPopup(
+                                config.name,
+                                feature.properties || {}
+                            )
+                        );
+                    }
+                }
+            );
+        }
+
+
+        // ============================================================
+        // 8. REVIEW GEOJSON BUILDER
+        // ============================================================
+
+        function makeReviewGeoJSON(config) {
+
+            return L.geoJSON(
+                null,
+                {
+                    renderer: canvasRenderer,
+
+                    pointToLayer: (feature, latlng) =>
+                        L.circleMarker(
+                            latlng,
+                            {
+                                renderer: canvasRenderer,
+                                radius: config.radius,
+                                color: config.color,
+                                weight: 0.7,
+                                opacity: 0.95,
+                                fillColor: config.color,
+                                fillOpacity: 0.78
+                            }
+                        ),
+
+                    onEachFeature: (feature, layer) => {
+
+                        layer.bindPopup(
+                            reviewPopup(
+                                feature.properties || {},
+                                config
+                            ),
+                            {
+                                maxWidth: 390
+                            }
+                        );
+                    }
+                }
+            );
+        }
+
+
+        // ============================================================
+        // 9. FETCH AND VALIDATE GEOJSON
+        // ============================================================
+
+        async function fetchJSON(url) {
+
+            const response = await fetch(
+                url,
+                {
+                    cache: "no-cache"
                 }
             );
 
+            if (!response.ok) {
+
+                throw new Error(
+                    `HTTP ${response.status}: ${url}`
+                );
+            }
+
+            return response.json();
         }
 
 
-        // --------------------------------------------------
-        // 9. CREATE FEATURE POPUPS
-        // --------------------------------------------------
-
-        function bindFeaturePopup(
-            feature,
-            layer,
-            layerName
+        function validateFeatureCollection(
+            data,
+            label
         ) {
 
-            const properties = feature.properties || {};
+            if (
+                !data ||
+                data.type !== "FeatureCollection" ||
+                !Array.isArray(data.features)
+            ) {
 
-            const popupContent = Object.entries(properties)
-
-                .slice(0, 15)
-
-                .map(([key, value]) => {
-
-                    return `
-                        <div>
-                            <b>${escapeHTML(key)}</b>:
-                            ${escapeHTML(value)}
-                        </div>
-                    `;
-
-                })
-
-                .join("");
-
-            layer.bindPopup(
-                `<strong>${escapeHTML(layerName)}</strong>
-                <br><br>
-                ${popupContent || "No attributes available."}`
-            );
-
+                throw new Error(
+                    `${label} is not a valid GeoJSON FeatureCollection.`
+                );
+            }
         }
 
 
-        // --------------------------------------------------
-        // 10. LOAD BASELINE GEOJSON
-        // --------------------------------------------------
+        // ============================================================
+        // 10. LOAD BASELINE CITYWIDE LAYERS
+        // ============================================================
 
-        async function loadGeoJSON(layerKey) {
-
-            const config = CONFIG.layers[layerKey];
+        async function loadBaselineLayer(
+            key,
+            config
+        ) {
 
             const url =
-                CONFIG.dataDirectory + config.file;
+                CONFIG.directories.baseline +
+                config.file;
 
             try {
 
-                const response = await fetch(url);
+                const geojson = await fetchJSON(url);
 
-                if (!response.ok) {
-
-                    throw new Error(
-                        `HTTP ${response.status}: ${config.file}`
-                    );
-
-                }
-
-                const geojson = await response.json();
-
-                const geojsonLayer = L.geoJSON(
+                validateFeatureCollection(
                     geojson,
-                    {
-
-                        style: function () {
-
-                            return getLayerStyle(layerKey);
-
-                        },
-
-                        onEachFeature: function (
-                            feature,
-                            layer
-                        ) {
-
-                            bindFeaturePopup(
-                                feature,
-                                layer,
-                                config.name
-                            );
-
-                        }
-
-                    }
+                    config.file
                 );
 
-                geojsonLayer.featureCount =
-                    Array.isArray(geojson.features)
-                        ? geojson.features.length
-                        : 0;
+                const layer = makeBaselineGeoJSON(
+                    geojson,
+                    config
+                );
 
-                overlayLayers[config.name] = geojsonLayer;
+                const count = geojson.features.length;
 
-                loadedLayers.push({
-                    layer: geojsonLayer,
-                    name: config.name,
-                    count: geojsonLayer.featureCount
-                });
+                layer.addTo(map);
 
-                return geojsonLayer;
+                // Register the baseline layer in the Leaflet
+                // overlay control so it can be toggled on and off.
+                layerControl.addOverlay(
+                 layer,
+                 config.name
+                );
+
+                baselineBounds.addLayer(layer);
+
+                loadedLayerCounts[
+                    "baseline:" + key
+                ] = count;
+
+                failedLayerNames.delete(config.name);
+
+                console.info(
+                    `Loaded ${config.name}: ` +
+                    `${count.toLocaleString()} features`
+                );
+
+                return layer;
 
             } catch (error) {
 
-                console.warn(
+                console.error(
                     `Unable to load ${config.name}:`,
-                    error.message
+                    error
                 );
 
+                failedLayerNames.add(config.name);
+
                 return null;
-
             }
-
         }
 
 
-        // --------------------------------------------------
-        // 11. CREATE LAZY-LOADED SUPPLEMENTAL LAYERS
-        // --------------------------------------------------
+        async function initializeBaselineLayers() {
 
-        function createSupplementalLayers() {
+            const entries = Object.entries(
+                CONFIG.baselineLayers
+            );
 
-            Object.entries(
-                CONFIG.supplementalLayers
-            ).forEach(([layerKey, config]) => {
+            await Promise.all(
+                entries.map(
+                    ([key, config]) =>
+                        loadBaselineLayer(key, config)
+                )
+            );
 
-                const group = L.featureGroup();
+            if (baselineBounds.getLayers().length > 0) {
 
-                // Register an empty group with the Leaflet
-                // layer control. Data is fetched only on selection.
+                map.fitBounds(
+                    baselineBounds.getBounds(),
+                    {
+                        padding: [30, 30],
+                        maxZoom: 13
+                    }
+                );
+            }
 
-                overlayLayers[config.name] = group;
-
-                supplementalState[layerKey] = {
-
-                    group: group,
-
-                    loaded: false,
-
-                    loading: false,
-
-                    promise: null,
-
-                    count: 0
-
-                };
-
-            });
-
+            updateStatus();
         }
 
 
-        // --------------------------------------------------
-        // 12. LOAD ONE SUPPLEMENTAL LAYER ON DEMAND
-        // --------------------------------------------------
+        // ============================================================
+        // 11. REGISTER LAZY-LOADED LAYERS
+        // ============================================================
 
-        async function loadSupplementalLayer(layerKey) {
+        function registerLazyLayer(
+            key,
+            config,
+            directory,
+            kind
+        ) {
 
-            const config =
-                CONFIG.supplementalLayers[layerKey];
+            const group = L.featureGroup();
 
-            const state =
-                supplementalState[layerKey];
+            lazyLayerGroups[key] = group;
 
-            if (!config || !state) {
-                return;
+            overlayLayers[config.name] = group;
+
+            lazyLayerState[key] = {
+
+                loaded: false,
+
+                loading: false,
+
+                promise: null,
+
+                kind: kind,
+
+                config: config,
+
+                directory: directory
+            };
+        }
+
+
+        // Supplemental layers.
+
+        Object.entries(
+            CONFIG.supplementalLayers
+        ).forEach(
+            ([key, config]) => {
+
+                registerLazyLayer(
+                    "supplemental:" + key,
+                    config,
+                    CONFIG.directories.supplemental,
+                    "supplemental"
+                );
+            }
+        );
+
+
+        // Intersection review priority layers.
+
+        Object.entries(
+            CONFIG.reviewLayers
+        ).forEach(
+            ([key, config]) => {
+
+                registerLazyLayer(
+                    "review:" + key,
+                    config,
+                    CONFIG.directories.review,
+                    "review"
+                );
+            }
+        );
+
+
+        // ============================================================
+        // 12. LOAD SUPPLEMENTAL LAYERS
+        // ============================================================
+
+        async function loadSupplementalLayer(
+            key,
+            state,
+            group
+        ) {
+
+            const config = state.config;
+
+            const url =
+                state.directory +
+                config.file;
+
+            const geojson = await fetchJSON(url);
+
+            validateFeatureCollection(
+                geojson,
+                config.file
+            );
+
+            const layer = makeSupplementalGeoJSON(
+                geojson,
+                config
+            );
+
+            group.addLayer(layer);
+
+            const count = geojson.features.length;
+
+            loadedLayerCounts[key] = count;
+
+            state.loaded = true;
+
+            failedLayerNames.delete(config.name);
+
+            console.info(
+                `Loaded ${config.name}: ` +
+                `${count.toLocaleString()} features`
+            );
+        }
+
+
+        // ============================================================
+        // 13. LOAD INTERSECTION REVIEW SHARDS
+        // ============================================================
+
+        async function loadReviewLayer(
+            key,
+            state,
+            group
+        ) {
+
+            const config = state.config;
+
+            const manifestURL =
+                CONFIG.directories.review +
+                CONFIG.reviewManifest;
+
+            // Read the manifest to determine which shard files
+            // belong to the selected priority.
+
+            const manifest = await fetchJSON(
+                manifestURL
+            );
+
+            if (
+                !manifest ||
+                !manifest.priority_layers
+            ) {
+
+                throw new Error(
+                    "Review shard manifest is missing priority_layers."
+                );
             }
 
-            // Already loaded: do not download again.
+            const priorityKey = key.replace(
+                "review:",
+                ""
+            );
 
-            if (state.loaded) {
-                return;
+            const priorityManifest =
+                manifest.priority_layers[priorityKey];
+
+            if (!priorityManifest) {
+
+                throw new Error(
+                    `Manifest does not contain ${priorityKey}.`
+                );
             }
 
-            // Prevent duplicate requests.
+            if (
+                priorityManifest.priority_value !==
+                config.priorityValue
+            ) {
+
+                throw new Error(
+                    `Priority category mismatch for ${priorityKey}.`
+                );
+            }
+
+            if (
+                !Array.isArray(priorityManifest.shards) ||
+                priorityManifest.shards.length === 0
+            ) {
+
+                throw new Error(
+                    `No shard files are listed for ${priorityKey}.`
+                );
+            }
+
+            // Create a single Leaflet GeoJSON layer for the priority.
+            // Individual shard files are added to this same layer.
+
+            const reviewLayer = makeReviewGeoJSON(
+                config
+            );
+
+            group.addLayer(reviewLayer);
+
+            let loadedCount = 0;
+
+            // Sequential loading reduces peak memory use.
+            // The next shard is not fetched until the previous one
+            // has been parsed and added to the Leaflet layer.
+
+            for (
+                const shard of priorityManifest.shards
+            ) {
+
+                if (
+                    !shard.file ||
+                    !Number.isInteger(shard.feature_count)
+                ) {
+
+                    throw new Error(
+                        `Invalid shard entry in ${priorityKey} manifest.`
+                    );
+                }
+
+                const url =
+                    state.directory +
+                    shard.file;
+
+                console.info(
+                    `Fetching ${shard.file}...`
+                );
+
+                const geojson = await fetchJSON(url);
+
+                validateFeatureCollection(
+                    geojson,
+                    shard.file
+                );
+
+                if (
+                    geojson.features.length !==
+                    shard.feature_count
+                ) {
+
+                    throw new Error(
+                        `${shard.file}: expected ` +
+                        `${shard.feature_count} features, received ` +
+                        `${geojson.features.length}.`
+                    );
+                }
+
+                // Add this shard to the selected priority layer.
+
+                reviewLayer.addData(geojson);
+
+                loadedCount += geojson.features.length;
+
+                console.info(
+                    `${config.name}: ` +
+                    `${loadedCount.toLocaleString()} / ` +
+                    `${priorityManifest.feature_count.toLocaleString()} ` +
+                    `features loaded`
+                );
+
+                updateStatus();
+            }
+
+            // Validate the complete priority total.
+
+            if (
+                loadedCount !==
+                priorityManifest.feature_count
+            ) {
+
+                throw new Error(
+                    `${config.name}: expected ` +
+                    `${priorityManifest.feature_count} features; ` +
+                    `loaded ${loadedCount}.`
+                );
+            }
+
+            loadedLayerCounts[key] = loadedCount;
+
+            state.loaded = true;
+
+            failedLayerNames.delete(config.name);
+
+            console.info(
+                `PASS | Loaded ${config.name}: ` +
+                `${loadedCount.toLocaleString()} features`
+            );
+        }
+
+
+        // ============================================================
+        // 14. HANDLE OVERLAY SELECTION AND RETRIES
+        // ============================================================
+
+        async function loadLazyLayer(key) {
+
+            const state = lazyLayerState[key];
+
+            const group = lazyLayerGroups[key];
+
+            if (
+                !state ||
+                !group ||
+                state.loaded ||
+                state.loading
+            ) {
+
+                return;
+            }
 
             if (state.promise) {
+
                 return state.promise;
             }
 
             state.loading = true;
 
-            updateStatus(
-                `Loading ${config.name}...`
+            setStatus(
+                `Loading ${state.config.name}...`
             );
 
             state.promise = (async () => {
 
-                const url =
-                    CONFIG.supplementalDirectory +
-                    config.file;
-
                 try {
 
-                    const response = await fetch(url);
+                    if (state.kind === "review") {
 
-                    if (!response.ok) {
-
-                        throw new Error(
-                            `HTTP ${response.status}: ${config.file}`
+                        await loadReviewLayer(
+                            key,
+                            state,
+                            group
                         );
 
-                    }
+                    } else {
 
-                    const geojson = await response.json();
-
-                    if (
-                        !geojson ||
-                        !Array.isArray(geojson.features)
-                    ) {
-
-                        throw new Error(
-                            "Invalid GeoJSON FeatureCollection."
+                        await loadSupplementalLayer(
+                            key,
+                            state,
+                            group
                         );
-
                     }
-
-                    const geojsonLayer = L.geoJSON(
-                        geojson,
-                        {
-
-                            style: function () {
-
-                                return getSupplementalStyle(
-                                    layerKey
-                                );
-
-                            },
-
-                            pointToLayer: function (
-                                feature,
-                                latlng
-                            ) {
-
-                                return supplementalPointToLayer(
-                                    layerKey,
-                                    feature,
-                                    latlng
-                                );
-
-                            },
-
-                            onEachFeature: function (
-                                feature,
-                                layer
-                            ) {
-
-                                bindFeaturePopup(
-                                    feature,
-                                    layer,
-                                    config.name
-                                );
-
-                            }
-
-                        }
-                    );
-
-                    const featureCount =
-                        geojson.features.length;
-
-                    // Add the parsed features to the
-                    // registered Leaflet feature group.
-
-                    geojsonLayer.eachLayer(layer => {
-
-                        state.group.addLayer(layer);
-
-                    });
-
-                    state.count = featureCount;
-
-                    state.loaded = true;
-
-                    supplementalFeatureCount += featureCount;
-
-                    updateFeatureStatus();
-
-                    console.info(
-                        `${config.name} loaded: ` +
-                        `${featureCount.toLocaleString()} features`
-                    );
 
                 } catch (error) {
 
                     console.error(
-                        `Unable to load ${config.name}:`,
+                        `Unable to load ${state.config.name}:`,
                         error
                     );
 
-                    updateStatus(
-                        `Error loading ${config.name}: ${error.message}`
+                    failedLayerNames.add(
+                        state.config.name
                     );
 
-                    // Allow the user to retry by turning
-                    // the overlay off and selecting it again.
+                    // Remove partial data so a later retry
+                    // cannot duplicate already loaded features.
+
+                    group.clearLayers();
+
+                    delete loadedLayerCounts[key];
+
+                    state.loaded = false;
 
                     throw error;
 
@@ -694,141 +1446,72 @@
 
                     state.promise = null;
 
+                    updateStatus();
                 }
 
             })();
 
-            return state.promise;
+            try {
 
+                await state.promise;
+
+            } catch (error) {
+
+                setStatus(
+                    `Could not load ${state.config.name}. ` +
+                    `Turn the layer off and on to retry.`
+                );
+            }
         }
 
 
-        // --------------------------------------------------
-        // 13. INITIALIZE BASELINE LAYERS
-        // --------------------------------------------------
+        map.on(
+            "overlayadd",
+            event => {
 
-        async function initializeLayers() {
-
-            const layerKeys =
-                Object.keys(CONFIG.layers);
-
-            const results = await Promise.all(
-                layerKeys.map(key => loadGeoJSON(key))
-            );
-
-            results.forEach(layer => {
-
-                if (!layer) {
-                    return;
-                }
-
-                layer.addTo(map);
-
-                mapBounds.addLayer(layer);
-
-                baselineFeatureCount +=
-                    layer.featureCount || 0;
-
-            });
-
-            // Zoom to baseline project data only.
-            // Supplemental overlays will not change
-            // the original map extent.
-
-            if (mapBounds.getLayers().length > 0) {
-
-                map.fitBounds(
-                    mapBounds.getBounds(),
-                    {
-                        padding: [35, 35],
-                        maxZoom: 15
-                    }
+                const key = Object.keys(
+                    lazyLayerGroups
+                ).find(
+                    candidate =>
+                        lazyLayerGroups[candidate] ===
+                        event.layer
                 );
 
+                if (key) {
+
+                    loadLazyLayer(key);
+                }
             }
-
-            updateFeatureStatus();
-
-        }
+        );
 
 
-        // --------------------------------------------------
-        // 14. BASEMAP AND OVERLAY CONTROLS
-        // --------------------------------------------------
+        // ============================================================
+        // 15. LAYER CONTROL
+        // ============================================================
 
         const baseMaps = {
 
             "OpenStreetMap": osmBasemap
-
         };
 
-
-        // Register empty supplemental layer groups.
-
-        createSupplementalLayers();
-
-
-        // Initialize baseline data, then create controls.
-
-        initializeLayers().then(() => {
-
-            const layerControl = L.control.layers(
-                baseMaps,
-                overlayLayers,
-                {
-                    collapsed: false
-                }
-            ).addTo(map);
-
-        }).catch(error => {
-
-            console.error(
-                "Map initialization failed:",
-                error
-            );
-
-            updateStatus(
-                "Error initializing map. Check browser console."
-            );
-
-        });
-
-
-        // --------------------------------------------------
-        // 15. DETECT SUPPLEMENTAL OVERLAY SELECTION
-        // --------------------------------------------------
-
-        map.on("overlayadd", function(event) {
-
-            for (const [layerKey, state] of
-                Object.entries(supplementalState)) {
-
-                if (event.layer === state.group) {
-
-                    loadSupplementalLayer(layerKey)
-                        .catch(() => {
-                            // Error is already reported
-                            // by loadSupplementalLayer.
-                        });
-
-                    return;
-
-                }
-
+        const layerControl = L.control.layers(
+            baseMaps,
+            overlayLayers,
+            {
+                collapsed: false
             }
+        ).addTo(map);
 
-        });
 
-
-        // --------------------------------------------------
+        // ============================================================
         // 16. MAP LEGEND
-        // --------------------------------------------------
+        // ============================================================
 
         const legend = L.control({
             position: "bottomright"
         });
 
-        legend.onAdd = function() {
+        legend.onAdd = function () {
 
             const div = L.DomUtil.create(
                 "div",
@@ -840,64 +1523,148 @@
                 <h3>Map Layers</h3>
 
                 <div>
-                    <span class="legend-color"
-                        style="background:#D97706">
-                    </span>
+                    <span
+                        class="legend-line"
+                        style="background:#D97706"
+                    ></span>
                     Existing Trails / Paths
                 </div>
 
                 <div>
-                    <span class="legend-color"
-                        style="background:#64748B">
-                    </span>
+                    <span
+                        class="legend-line"
+                        style="background:#64748B"
+                    ></span>
                     Street Network
                 </div>
 
                 <div>
-                    <span class="legend-color"
-                        style="background:#65A30D">
-                    </span>
+                    <span
+                        class="legend-line"
+                        style="background:#65A30D"
+                    ></span>
                     Parks / Open Space
                 </div>
 
                 <div>
-                    <span class="legend-color"
-                        style="background:#263B35">
-                    </span>
+                    <span
+                        class="legend-line"
+                        style="background:#263B35"
+                    ></span>
                     City Boundary
                 </div>
 
-                <hr>
+
+                <div class="legend-section">
+                    Supplemental OSM
+                </div>
 
                 <div>
-                    <span class="legend-symbol"
-                        style="background:#78716C">
-                    </span>
+                    <span
+                        class="legend-dot"
+                        style="background:#78716C"
+                    ></span>
                     Barriers
                 </div>
 
                 <div>
-                    <span class="legend-symbol"
-                        style="background:#16A34A">
-                    </span>
+                    <span
+                        class="legend-dot"
+                        style="background:#16A34A"
+                    ></span>
                     Entrances
                 </div>
 
                 <div>
-                    <span class="legend-symbol"
-                        style="background:#2563EB">
-                    </span>
-                    Crossings and Controls
+                    <span
+                        class="legend-dot"
+                        style="background:#2563EB"
+                    ></span>
+                    Crossings / Controls
                 </div>
 
+
+                <div class="legend-section">
+                    Intersection Review Priority
+                </div>
+
+                <div>
+                    <span
+                        class="legend-dot"
+                        style="background:#DC2626"
+                    ></span>
+                    P1 - Direct structural
+                </div>
+
+                <div>
+                    <span
+                        class="legend-dot"
+                        style="background:#EA580C"
+                    ></span>
+                    P2 - Multiple evidence
+                </div>
+
+                <div>
+                    <span
+                        class="legend-dot"
+                        style="background:#D97706"
+                    ></span>
+                    P3 - Single evidence
+                </div>
+
+                <div>
+                    <span
+                        class="legend-dot"
+                        style="background:#64748B"
+                    ></span>
+                    P4 - Standard unresolved
+                </div>
+
+
+                <div class="legend-note">
+
+                    Review points identify locations requiring
+                    investigation.
+
+                    They do not confirm physical connectivity,
+                    grade, crossing safety, or accessibility.
+
+                    <br><br>
+
+                    Data: OpenStreetMap contributors and
+                    AllTrails Connected
+
+                </div>
             `;
 
-            return div;
+            L.DomEvent.disableClickPropagation(div);
 
+            L.DomEvent.disableScrollPropagation(div);
+
+            return div;
         };
 
         legend.addTo(map);
 
+
+        // ============================================================
+        // 17. START APPLICATION
+        // ============================================================
+
+        initializeBaselineLayers().catch(
+            error => {
+
+                console.error(
+                    "Map initialization failed:",
+                    error
+                );
+
+                setStatus(
+                    "Unable to initialize citywide map layers. " +
+                    "See the browser console for details."
+                );
+            }
+        );
 
     </script>
 
